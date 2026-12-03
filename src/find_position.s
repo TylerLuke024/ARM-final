@@ -3,7 +3,23 @@
 .global find_position
 .type find_position, %function
 find_position:
-    // TODO: replace this branch with your implementation.
-    b not_implemented
+    mov x3, #0
+
+    loop:
+        cmp x3, x1
+        b.hs not_found
+        ldr x4, [x0, x3, lsl #3]
+        cmp x4, x2
+        b.ge found
+        add x3, x3, #1
+        b loop
+
+    not_found:
+        mov x0, x1
+        ret
+
+    found:
+        mov x0, x3
+        ret
 .size find_position, .-find_position
 .section .note.GNU-stack,"",@progbits
